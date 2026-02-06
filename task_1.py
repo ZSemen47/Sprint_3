@@ -52,7 +52,7 @@ class OnlineSalesRegisterCollector:
             total_sum = sum(total) * 0.9
         else:
             total_sum = sum(total)
-        print(f'Общая сумма покупок {total_sum}')
+        return(f'Общая сумма покупок {total_sum}')
 
     def twenty_percent_tax_calculation(self):
         twenty_percent_tax = []
@@ -78,8 +78,6 @@ class OnlineSalesRegisterCollector:
             if self.tax_rate[item] == 10:
                 ten_percent_tax.append(item)
                 total.append(self.item_price[item])
-            else:
-                pass
         print(ten_percent_tax, total)    
         if len(self.name_items) > 10:
             total_sum_with_discount = sum(total) * 0.9
@@ -92,7 +90,7 @@ class OnlineSalesRegisterCollector:
         total_nds_sum = 0
         for item in self.name_items:
             total_nds_sum += self.tax_rate[item]
-        print(total_nds_sum)    
+        return(total_nds_sum)    
         
     @staticmethod
     def get_telephone_number(telephone_number):
@@ -101,16 +99,4 @@ class OnlineSalesRegisterCollector:
         elif len(str(telephone_number)) > 10:
             raise ValueError('Необходимо ввести 10 цифр после "+7"')
         else:
-            print(f'+7{telephone_number}')
-
-
-purchase1 = OnlineSalesRegisterCollector()
-purchase1.add_item_to_cheque('чипсы')
-purchase1.add_item_to_cheque('кола')
-purchase1.add_item_to_cheque('молоко')
-purchase1.add_item_to_cheque('кефир')
-purchase1.check_amount()
-purchase1.twenty_percent_tax_calculation()
-purchase1.ten_percent_tax_calculation()
-purchase1.total_tax()
-purchase1.get_telephone_number(80055535355)
+            return(f'+7{telephone_number}')
