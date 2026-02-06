@@ -62,14 +62,13 @@ class OnlineSalesRegisterCollector:
                 twenty_percent_tax.append(item)
                 total.append(self.item_price[item])
             else:
-                pass
-        print(twenty_percent_tax, total)    
+                pass   
         if len(self.name_items) > 10:
             total_sum_with_discount = sum(total) * 0.9
-            total_sum_nds = total_sum_with_discount * 0.2
+            total_sum_nds_twenty_percent = total_sum_with_discount * 0.2
         else:
-            total_sum_nds = sum(total) * 0.2
-        print(total_sum_nds)    
+            total_sum_nds_twenty_percent = sum(total) * 0.2
+        return(total_sum_nds_twenty_percent)    
         
     def ten_percent_tax_calculation(self):
         ten_percent_tax = []
@@ -77,19 +76,16 @@ class OnlineSalesRegisterCollector:
         for item in self.name_items:
             if self.tax_rate[item] == 10:
                 ten_percent_tax.append(item)
-                total.append(self.item_price[item])
-        print(ten_percent_tax, total)    
+                total.append(self.item_price[item]) 
         if len(self.name_items) > 10:
             total_sum_with_discount = sum(total) * 0.9
-            total_sum_nds = total_sum_with_discount * 0.1
+            total_sum_nds_ten_percent = total_sum_with_discount * 0.1
         else:
-            total_sum_nds = sum(total) * 0.1
-        print(total_sum_nds)  
+            total_sum_nds_ten_percent = sum(total) * 0.1
+        return(total_sum_nds_ten_percent)  
 
     def total_tax(self):
-        total_nds_sum = 0
-        for item in self.name_items:
-            total_nds_sum += self.tax_rate[item]
+        total_nds_sum = self.ten_percent_tax_calculation() + self.twenty_percent_tax_calculation()   
         return(total_nds_sum)    
         
     @staticmethod
